@@ -17,7 +17,7 @@ const e=cmp();i++;return e};
 const pc=()=>{let a;if(op('-')||op('+'))a=[3,t[i++][5],pc()];else a=prim();for(;op('%');i++)a=[4,a];return a};
 const cmp=bin(bin(bin(bin(bin(pc,'^'),'*/'),'+-'),'&'),'=<>><=>=');
 return cmp()}
-const U=-2209161600000,DS=(y,m,d)=>fl((Date.UTC(y,m-1,d)-U)/864e5);
+const U=-2209161600000,DS=(y,m,d)=>fl((Date.UTC(y,m-1,d)-U)/86400000);
 const C=z=>new Date(U+z*864e5).toISOString().slice(0,10).split('-').map(Number);
 function wb(t){
 const cells=new Map(),order=[];
@@ -73,4 +73,4 @@ const p=Math.pow(x,y);return x===0&&y<=0?err(y===0?'#NUM!':'#DIV/0!'):Number.isN
 const fmt=v=>isE(v)?v.e:typeof v==='boolean'?v?'TRUE':'FALSE':typeof v==='string'?JSON.stringify(v):v==null?'0':v+'';
 return order.map(([r,c,w])=>r+'\t'+fmt(get(c,w))).join('\n')+'\n'}
 for(const id of fs.readdirSync(I).sort()){const p=O+'/'+id;fs.mkdirSync(p,{recursive:true});fs.writeFileSync(p+'/values.txt',wb(fs.readFileSync(I+'/'+id+'/workbook.txt','utf8')))}
-// golfed v1
+// golfed v1, rev 2
